@@ -2423,7 +2423,7 @@
                 // Header Tabel
                 const headerRow = ws.getRow(4);
                 const headers = ['No', 'User ID', 'Nama Guru', 'Jabatan', 'H', 'S', 'I', 'C', 'A'];
-                const widths = [6, 18, 32, 22, 8, 8, 8, 8, 8];
+                const widths = [6, 20, 32, 22, 8, 8, 8, 8, 8];
                 headers.forEach((h, i) => {
                     ws.getColumn(i + 1).width = widths[i];
                     const cell = headerRow.getCell(i + 1);
@@ -2462,7 +2462,7 @@
                 ws.getCell(`G${signRow + 5}`).value = state.madrasah.namaKepala || '________________________';
                 ws.getCell(`G${signRow + 5}`).font = { bold: true };
                 ws.mergeCells(`G${signRow + 6}:I${signRow + 6}`);
-                ws.getCell(`G${signRow + 6}`).value = state.madrasah.nipKepala ? `NIP. ${state.madrasah.nipKepala}` : 'NIP. -';
+                ws.getCell(`G${signRow + 6}`).value = state.madrasah.nipKepala ? `NIP. ${state.madrasah.nipKepala}` : 'NIP. ';
 
                 const buffer = await wb.xlsx.writeBuffer();
                 const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -2532,12 +2532,12 @@
                     headStyles: { fillColor: [79, 70, 229], textColor: 255, halign: 'center', fontStyle: 'bold' },
                     columnStyles: {
                         0: { halign: 'center', cellWidth: 10 },
-                        1: { halign: 'center', cellWidth: 26 },
-                        4: { halign: 'center', cellWidth: 11 },
-                        5: { halign: 'center', cellWidth: 11 },
-                        6: { halign: 'center', cellWidth: 11 },
-                        7: { halign: 'center', cellWidth: 11 },
-                        8: { halign: 'center', cellWidth: 11 }
+                        1: { halign: 'center', cellWidth: 35 },
+                        4: { halign: 'center', cellWidth: 10 },
+                        5: { halign: 'center', cellWidth: 10 },
+                        6: { halign: 'center', cellWidth: 10 },
+                        7: { halign: 'center', cellWidth: 10 },
+                        8: { halign: 'center', cellWidth: 10 }
                     }
                 });
 
@@ -2560,7 +2560,7 @@
                 docPdf.setFont(undefined, 'bold');
                 docPdf.text(state.madrasah.namaKepala || '________________________', signX, signY + 25);
                 docPdf.setFont(undefined, 'normal');
-                docPdf.text(state.madrasah.nipKepala ? `NIP. ${state.madrasah.nipKepala}` : 'NIP. -', signX, signY + 30);
+                docPdf.text(state.madrasah.nipKepala ? `NIP. ${state.madrasah.nipKepala}` : 'NIP. ', signX, signY + 30);
 
                 // Tinjau langsung di tab baru tanpa pop up
                 const pdfBlob = docPdf.output('blob');
